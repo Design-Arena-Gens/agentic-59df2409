@@ -1,0 +1,40 @@
+:root{--bg:#0b0f14;--fg:#f7f5f2;--gold:#d4af37;--muted:#9aa1a9;--accent:#e0b76b}
+*{box-sizing:border-box}
+html,body{padding:0;margin:0;height:100%}
+body{background:radial-gradient(1200px 600px at 60% -20%, rgba(212,175,55,0.12), transparent 60%),radial-gradient(1000px 500px at 0% 100%, rgba(224,183,107,0.10), transparent 60%), var(--bg);color:var(--fg);font-family:var(--font-primary), system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji"}
+
+.container{min-height:100dvh;display:flex;flex-direction:column}
+.header{padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.06);backdrop-filter:saturate(120%) blur(6px);position:sticky;top:0;z-index:20;background:linear-gradient(180deg, rgba(11,15,20,0.85), rgba(11,15,20,0.6))}
+.brand{font-weight:700;letter-spacing:0.06em;color:var(--fg)}
+.controls{display:flex;gap:12px;align-items:center}
+.button{background:transparent;color:var(--fg);border:1px solid rgba(255,255,255,0.2);padding:10px 14px;border-radius:999px;cursor:pointer;transition:all .2s ease}
+.button:hover{border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,175,55,0.15) inset;color:var(--gold)}
+
+.main{flex:1;display:grid;grid-template-columns: 1fr;}
+@media(min-width: 960px){.main{grid-template-columns: 3fr 2fr}}
+
+.stage{position:relative;aspect-ratio:16/9;width:100%;max-height:75dvh;margin:24px auto;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);box-shadow:0 20px 60px rgba(0,0,0,0.45)}
+.backdrop{position:absolute;inset:0;background:radial-gradient(1000px 600px at 20% 0%, rgba(224,183,107,0.1), transparent 60%), linear-gradient(160deg, #0b0f14 30%, #1a1f26 100%)}
+.particles{position:absolute;inset:0;pointer-events:none}
+
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;opacity:0;transform:translateY(20px) scale(0.98);transition:opacity 900ms ease, transform 900ms ease}
+.scene.active{opacity:1;transform:translateY(0) scale(1)}
+.scene .title{font-family:var(--font-display);font-weight:700;letter-spacing:0.02em}
+.scene .subtitle{color:var(--muted);margin-top:14px;line-height:1.5}
+.scene .em{color:var(--gold)}
+
+.progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,0.08)}
+.progress .bar{height:100%;width:0;background:linear-gradient(90deg, var(--gold), var(--accent));transition:width 300ms linear}
+
+.panel{padding:24px;border-left:1px solid rgba(255,255,255,0.06)}
+.panel h3{margin:0 0 12px 0}
+.sceneList{display:flex;flex-direction:column;gap:10px}
+.sceneItem{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);padding:12px;border-radius:12px}
+.sceneItem .label{font-size:12px;color:var(--muted);margin-bottom:6px}
+.sceneItem .content{font-size:14px;line-height:1.45}
+
+.footer{padding:16px 24px;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+
+/* Decorative particles */
+.spark{position:absolute;width:2px;height:2px;border-radius:999px;background:radial-gradient(circle at center, var(--gold), transparent);opacity:.8;animation: drift linear infinite}
+@keyframes drift{from{transform:translateY(0) translateX(0)}to{transform:translateY(-120%) translateX(20%)}}
